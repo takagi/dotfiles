@@ -236,6 +236,12 @@
   :init
   (setq xref-show-xrefs-function #'consult-xref
         xref-show-definitions-function #'consult-xref)
+  :custom
+  (consult-ripgrep-args
+   "rg --hidden --glob=!.git/ --null --line-buffered --color=never \
+       --max-columns=1000 --path-separator / \
+       --smart-case --no-heading --with-filename \
+       --line-number --search-zip"))
 
 ;;; treemacs
 (use-package treemacs
