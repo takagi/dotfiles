@@ -280,6 +280,7 @@
   (setq doom-modeline-icon t)
   (setq doom-modeline-lsp nil)
   (setq doom-modeline-major-mode-icon nil))
+
 ;;; embark
 (use-package embark
   :ensure t
@@ -321,4 +322,3 @@
      (format "%s/blob/%s/%s#L%d"
              url commit path line))
     (message "Copied permalink")))
-
