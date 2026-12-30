@@ -251,7 +251,7 @@
 ;;; symbol-overlay
 (use-package symbol-overlay
   :ensure t
-  :hook (prog-mode . symbol-overlay-mode)
+;  :hook (prog-mode . symbol-overlay-mode)
   :bind (("M-i" . symbol-overlay-put)
          ("M-n" . symbol-overlay-jump-next)
          ("M-p" . symbol-overlay-jump-prev)))
