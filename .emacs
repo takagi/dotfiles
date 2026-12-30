@@ -266,6 +266,22 @@
   (setq doom-modeline-icon t)
   (setq doom-modeline-lsp nil)
   (setq doom-modeline-major-mode-icon nil))
+;;; embark
+(use-package embark
+  :ensure t
+  :bind
+  (;("C-." . embark-act)
+   ("M-o" . embark-act)
+   ("C-;" . embark-dwim)
+   ("C-h B" . embark-bindings))
+  :init
+  (setq prefix-help-command #'embark-prefix-help-command))
+
+(use-package embark-consult
+  :ensure t
+  :after (embark consult)
+  :demand t)
+
 ;;; sudo-edit
 (use-package sudo-edit
   :ensure t)
