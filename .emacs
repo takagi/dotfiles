@@ -40,7 +40,11 @@
  '(eglot-highlight-symbol-face ((t (:background "#403e41" :weight bold))))   ; bg+2
  '(vertico-current ((t (:background "#403e41" :foreground "#ffd866" :weight bold :extend t))))  ; bg+2 + yellow
  '(vertical-border ((t (:foreground "#939293"))))                            ; fg-2
- '(minibuffer-prompt ((t (:foreground "#a9dc76" :weight bold)))))            ; green
+ '(minibuffer-prompt ((t (:foreground "#a9dc76" :weight bold))))             ; green
+ '(magit-diff-hunk-heading ((t (:background "#39354e" :foreground "#ab9df2" :extend t))))  ; purple tint
+ '(magit-diff-hunk-heading-highlight ((t (:background "#494466" :foreground "#ab9df2" :weight bold :extend t))))
+ '(magit-section-highlight ((t (:background "#1c1a24" :extend t))))
+ '(magit-diff-context-highlight ((t (:background "#1c1a24" :foreground "#c1c0c0" :extend t)))))
 
 ;;; Font
 (set-fontset-font t 'japanese-jisx0208
