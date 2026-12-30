@@ -229,6 +229,10 @@
   :init
   (setq completion-styles '(orderless)))
 
+;;; project
+(setq project-vc-extra-root-markers '(".project"))
+(setq project-switch-commands #'project-dired)
+
 ;; consult
 (use-package consult
   :ensure t
