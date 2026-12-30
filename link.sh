@@ -10,6 +10,16 @@ for f in .??*; do
     ln -snfv "${SCRIPT_DIR}/${f}" "${HOME}/${f}"
 done
 
+# Per-machine dotfiles (e.g. .Xresources.local) live in hosts/$(hostname)
+HOST_DIR="${SCRIPT_DIR}/hosts/$(hostname)"
+if [[ -d "${HOST_DIR}" ]]; then
+    shopt -s nullglob dotglob
+    for f in "${HOST_DIR}"/*; do
+        ln -snfv "${f}" "${HOME}/$(basename "${f}")"
+    done
+    shopt -u nullglob dotglob
+fi
+
 mkdir -p ~/.config
 cd "${SCRIPT_DIR}/.config"
 for f in *; do
