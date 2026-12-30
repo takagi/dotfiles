@@ -1,7 +1,11 @@
 #!/bin/sh
-export XCURSOR_SIZE=48
 xrandr --output HDMI-0 --mode 3840x2160
 xinput set-prop "Kensington Expert Wireless TB Mouse" "libinput Accel Speed" 0.5
 xinput set-prop "Masayuki Takagi plum47 Mouse" "libinput Accel Speed" 1
 
-[ -f "$HOME/.Xresources.local" ] && xrdb -merge "$HOME/.Xresources.local"
+# Monitor-specific DPI and cursor size (untracked, see .Xresources)
+if [ -f "$HOME/.Xresources.local" ]; then
+    xrdb -merge "$HOME/.Xresources.local"
+    size=$(sed -n 's/^Xcursor\.size:[[:space:]]*//p' "$HOME/.Xresources.local")
+    [ -n "$size" ] && export XCURSOR_SIZE="$size"
+fi
