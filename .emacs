@@ -204,11 +204,9 @@
 ;;; cape
 (use-package cape
   :ensure t
-  :hook ((prog-mode . %setup-cape)
-         (lisp-interaction-mode . %setup-cape))
+  :hook ((prog-mode . %setup-cape))
   :init
   (defun %setup-cape ()
-    (add-to-list 'completion-at-point-functions #'cape-dabbrev)
     (add-to-list 'completion-at-point-functions #'cape-file)))
 
 ;;; vertico
