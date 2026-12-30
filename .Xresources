@@ -1,14 +1,11 @@
-!Xft.dpi: 96
-Xft.dpi: 144
-!Xft.dpi: 168
-!Xft.dpi: 192
+! Xft.dpi and Xcursor.size depend on the monitor, so they live in
+! ~/.Xresources.local (not tracked), which .xprofile merges if present.
+! e.g. Xft.dpi: 192 / Xcursor.size: 48 on a 4K desktop
 
-Xcursor.size: 32
-
-! These might also be useful depending on your monitor and personal preference:
+! Grayscale antialiasing with light hinting suits high-DPI screens.
 Xft.autohint: 0
-Xft.lcdfilter:  lcddefault
-Xft.hintstyle:  hintfull
+Xft.lcdfilter:  none
+Xft.hintstyle:  hintslight
 Xft.hinting: 1
 Xft.antialias: 1
-Xft.rgba: rgb
+Xft.rgba: none
