@@ -270,6 +270,9 @@
 (use-package sudo-edit
   :ensure t)
 
+;;; auto-revert
+(global-auto-revert-mode 1)
+
 (defun my/git-permalink-current-line ()
   (interactive)
   (let* ((line (line-number-at-pos))
