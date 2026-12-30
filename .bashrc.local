@@ -30,7 +30,7 @@ eval "$(zoxide init bash)"
 export ZENLOG_SRC_DIR=$HOME/wrk/zenlog/
 #ZENLOG_NO_DEFAULT_PROMPT=1
 #ZENLOG_NO_DEFAULT_BINDING=1
-ZENLOG_VIEWER=less
+ZENLOG_VIEWER=em
 ZENLOG_RAW_VIEWER=google-chrome
 source <(zenlog basic-bash-setup)
 __zenlog_history__() {
