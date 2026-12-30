@@ -10,16 +10,6 @@ for f in .??*; do
     ln -snfv "${SCRIPT_DIR}/${f}" "${HOME}/${f}"
 done
 
-# Per-machine dotfiles (e.g. .Xresources.local) live in hosts/$(hostname)
-HOST_DIR="${SCRIPT_DIR}/hosts/$(hostname)"
-if [[ -d "${HOST_DIR}" ]]; then
-    shopt -s nullglob dotglob
-    for f in "${HOST_DIR}"/*; do
-        ln -snfv "${f}" "${HOME}/$(basename "${f}")"
-    done
-    shopt -u nullglob dotglob
-fi
-
 mkdir -p ~/.config
 cd "${SCRIPT_DIR}/.config"
 for f in *; do
@@ -28,6 +18,16 @@ for f in *; do
 done
 
 ln -sfv "${SCRIPT_DIR}/submodules/rofi-power-menu/rofi-power-menu" ~/.config/i3/scripts/rofi-power-menu
+
+# Per-machine files live in hosts/$(hostname), at the same paths as under $HOME
+HOST_DIR="${SCRIPT_DIR}/hosts/$(hostname)"
+if [[ -d "${HOST_DIR}" ]]; then
+    cd "${HOST_DIR}"
+    find . -type f -printf '%P\n' | while read -r f; do
+        mkdir -p "${HOME}/$(dirname "${f}")"
+        ln -snfv "${HOST_DIR}/${f}" "${HOME}/${f}"
+    done
+fi
 
 mkdir -p ~/.local/bin
 cd "${SCRIPT_DIR}/scripts"

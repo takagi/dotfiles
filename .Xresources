@@ -1,6 +1,5 @@
 ! Xft.dpi and Xcursor.size depend on the monitor, so they live in
 ! ~/.Xresources.local, linked from hosts/$(hostname) by link.sh and merged by .xprofile.
-! e.g. Xft.dpi: 192 / Xcursor.size: 48 on a 4K desktop
 
 ! Grayscale antialiasing with light hinting suits high-DPI screens.
 Xft.autohint: 0

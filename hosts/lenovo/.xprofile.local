@@ -1,0 +1,2 @@
+xrandr --output DP-0 --auto --primary
+xrandr --output DP-2 --mode 3840x2160 --right-of DP-0
